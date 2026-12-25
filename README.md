@@ -58,13 +58,45 @@ uv run md2docx input.md -o ~/Documents
 uv run pytest
 ```
 
+## MCP 服务
+
+仓库同时提供 stdio MCP 服务 `doc-tools-mcp`，暴露以下工具：
+
+- `convert_markdown_file`：单个 Markdown 文件转 DOCX
+- `convert_markdown_batch`：批量转换
+- `convert_markdown_text`：直接转换 Markdown 文本
+
+### 安装到 OpenCode
+
+```bash
+opencode mcp add doc-tools --global -- /home/soda/.local/bin/doc-tools-mcp
+opencode mcp list
+```
+
+也可以手动配置 `~/.config/opencode/opencode.json`：
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "doc-tools": {
+        "type": "local",
+        "command": ["/home/soda/.local/bin/doc-tools-mcp"]
+      }
+    }
+  }
+}
+```
+
+配置修改后 OpenCode 会自动重载；必要时可执行 `opencode mcp list` 确认状态为 connected。
+
 ## 结构
 
 ```text
 src/doc_tools/
-├── cli.py        # 命令行参数与批量处理
-├── md2docx.py    # Markdown 解析与 DOCX 生成
-└── styles.py     # 字体、表格、代码块、超链接等样式辅助
+├── cli.py         # 命令行参数与批量处理
+├── md2docx.py     # Markdown 解析与 DOCX 生成
+├── mcp_server.py  # MCP stdio 服务与工具
+└── styles.py      # 字体、表格、代码块、超链接等样式辅助
 ```
 
-后续如需 MCP，可以直接复用 `doc_tools.md2docx.convert()` / `convert_text()`，不需要重写转换逻辑。

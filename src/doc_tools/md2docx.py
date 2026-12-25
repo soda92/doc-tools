@@ -78,9 +78,11 @@ def safe_filename(name: str) -> str:
     return cleaned or "document"
 
 
-def default_output_path(src: Path, output_dir: Path | None = None) -> Path:
-    title = derive_title(src)
-    filename = safe_filename(title) + ".docx"
+def default_output_path(
+    src: Path, output_dir: Path | None = None, title: str | None = None
+) -> Path:
+    doc_title = (title or "").strip() or derive_title(src)
+    filename = safe_filename(doc_title) + ".docx"
     target_dir = output_dir if output_dir is not None else src.parent
     return target_dir / filename
 

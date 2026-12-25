@@ -4,6 +4,7 @@
 
 - `uv run pytest`
 - 改动转换逻辑时，用 `fixtures/sample.md` 转换成 DOCX 做一次冒烟检查。
+- 改动 MCP 工具后，重新执行 `uv tool install --editable .`，再用 `opencode mcp list` 确认 `doc-tools` 已连接。
 
 ## 约定
 

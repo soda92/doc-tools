@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from .md2docx import convert, default_output_path, safe_filename
+from .md2docx import convert, default_output_path
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -46,12 +46,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for src in inputs:
         src = src.expanduser()
-        if args.title:
-            dst = (output_dir if output_dir is not None else src.parent) / (
-                safe_filename(args.title) + ".docx"
-            )
-        else:
-            dst = default_output_path(src, output_dir)
+        dst = default_output_path(src, output_dir, title=args.title)
         result = convert(src, dst, title=args.title)
         print(result)
     return 0
